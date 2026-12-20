@@ -1,0 +1,26 @@
+"filename", "language", "Python", "JSON with Comments", "Markdown", "Shell Script", "comment", "blank", "total"
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/FIDUCCIA_MATEYSES.code-workspace", "JSON with Comments", 0, 27, 0, 0, 0, 1, 28
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/README.md", "Markdown", 0, 0, 115, 0, 4, 135, 254
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/build.sh", "Shell Script", 0, 0, 0, 7, 1, 3, 11
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/draw.py", "Python", 118, 0, 0, 0, 16, 22, 156
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/floorplan.py", "Python", 46, 0, 0, 0, 0, 32, 78
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/floorplan2graph.py", "Python", 91, 0, 0, 0, 8, 36, 135
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/sequence.py", "Python", 36, 0, 0, 0, 12, 32, 80
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/top.py", "Python", 14, 0, 0, 0, 0, 8, 22
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/calculate_gains.py", "Python", 191, 0, 0, 0, 20, 73, 284
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm.py", "Python", 115, 0, 0, 0, 5, 66, 186
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm_temp.py", "Python", 177, 0, 0, 0, 31, 41, 249
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm_top.py", "Python", 13, 0, 0, 0, 0, 2, 15
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/my_fm.py", "Python", 17, 0, 0, 0, 1, 17, 35
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/ratio_factor.py", "Python", 14, 0, 0, 0, 0, 11, 25
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/temp.md", "Markdown", 0, 0, 67, 0, 0, 73, 140
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/top.py", "Python", 96, 0, 0, 0, 13, 51, 160
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/tree.py", "Python", 77, 0, 0, 0, 3, 65, 145
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/functions_kl.py", "Python", 86, 0, 0, 0, 5, 66, 157
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/kl.py", "Python", 14, 0, 0, 0, 0, 5, 19
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/test_kl.py", "Python", 83, 0, 0, 0, 19, 20, 122
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/tree_like_structure/node.py", "Python", 105, 0, 0, 0, 15, 18, 138
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/sequence2floorplan.py", "Python", 83, 0, 0, 0, 14, 23, 120
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/sequence2floorplan_.py", "Python", 11, 0, 0, 0, 10, 14, 35
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/top.py", "Python", 11, 0, 0, 0, 2, 5, 18
+"Total", "-", 1398, 27, 182, 7, 179, 819, 2612

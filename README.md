@@ -245,6 +245,159 @@ finding the y coordinates of each block = lcs(S+R, S_)
 
 
 
+floorplan sizing determines the minimum area of the floorplan 
+
+as well as the associated orientations and dimensions o each individual block
+
+cluster growth and simulated annealing minimize the total length of interconnect
+
+simultaneoulsy optimize wirelength and area
+
+# floorplan sizing 
+
+
+shape functions and corner points
+
+the height of the block es una funcion de su width
+
+
+
+
+
+    h_block(w) = area(block)
+                    /
+                    w
+
+
+
+el height y el wifth pueden ser lo que sea 
+
+![ale](function.png)
+
+
+LB(hblock)
+
+si puedes pero no tiene sentido porque lo que quieres es que se mas pequeno
+
+bloquea que el height se haga mas pequeno y que el width se haga mas grande
+
+y ese es lo mismo
+
+esta analizando las alturas y ondos 
+
+el espacio de los dos al mismo tiempo
+
+si es discreto
+
+
+    h_block(w) = area(block)
+                -------------
+                    w
+
+
+any block height h >= al limite minimo hblock(W) is legal.
+
+
+![ale](function_with_limits.png)
+
+haz de cuenta que tu puedes tomar cualquier punto de ahi pero no seria el minimo.
+
+es una funcion de minimizacion.
+
+corner poiints discreto el pedo y solo tienes dos movimientos
+
+la realidad es asi pero.
+
+construct the shape functions of all individual blocks.
+
+determine the shape function of the top-level floorplan from the shape functions of the individual blocks using a bottom up strategy.
+
+perform hoizontal and vertical composition until the optimal size and shape of the top level floorplan are determined.
+
+from the corner point that corresponds to the minimum top level floorplan area trace back to each blocks shape function to find that blocks dimension and location.
+
+
+3.8
+
+este se minimiza menos por que esta mas gordo 
+
+y este se minimiza mas porque esta mas pequeno 
+
+step 1: 
+
+construct the shape functions of each block
+
+therefore different floorplan trees must be invertigated to find a good solution.
+
+ha(W) 
+
+hb(W)
+
+tu quieres minimizar hf(W)
+
+    hf(W) = ha(W) + hb(W)
+
+    4 + 5=9
+
+    2 + 5=7
+
+
+
+
+<!-- esta tomando la composicion de las dos  -->
+
+
+<!-- por eso tienes que minimizar las dos -->
+
+
+
+superimposed for vertical composition
+
+pero pueden ir rotados lo que s
+
+the potential floor plans of F are the corner points of hf(W)
+
+horizontal composition y es lo mismo
+
+hf(W)
+
+ahora sumas en lateral 
+
+antes sumabas en vertical. esos son lo corner points 
+
+y la minimizas.
+
+
+creo que es la misma funcion nomas te pivoteas diferente 
+
+y pones los puntitos de este lado 
+
+pones los puntitos de este lado
+
+calcularla y minimizarla
+
+
+W b      W a
+
+2 x 4 y 3 x 5
+
+5 x 5 = 25
+
+me faltan las posiciones relativas
+
+stockmeyers algorithm for slicing floorplans.
+
+minimize the total bounding box area.
+
+
+
+
+
+
+
+
+
+
 
 
 

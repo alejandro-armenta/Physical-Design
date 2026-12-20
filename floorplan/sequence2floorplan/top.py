@@ -1,4 +1,5 @@
-from sequence2floorplan_ import pack_sequence_pairs
+from floorplan.sequence2floorplan.sequence2floorplan_ import pack_sequence_pairs
+from floorplan.sequence2floorplan.draw import plot_packed_floorplan
 
 s_plus = ['a', 'c', 'd', 'b', 'e']
 s_minus = ['c', 'd', 'a', 'e', 'b']
@@ -15,3 +16,7 @@ dimensions = {
 }
 
 packed_blocks, width, height = pack_sequence_pairs(s_plus, s_minus, dimensions)
+
+print(packed_blocks)
+
+plot_packed_floorplan(packed_blocks, width, height)
