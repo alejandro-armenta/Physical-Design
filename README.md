@@ -389,6 +389,14 @@ stockmeyers algorithm for slicing floorplans.
 
 minimize the total bounding box area.
 
+in floorplan sizing 
+
+if a block or subplan already fits a 3x3 you dont want a bigger box you 
+
+remove those bigger boxes from existing inside block class
+
+
+
 
 
 

@@ -15,7 +15,15 @@ class Block():
     # no tiene el self
     @staticmethod
     def _prune(points):
+
         print(points)
+
+        # these are the sort ordering by width first then by height ascending both solo si hay colision se llama a height ordering
+
+        points.sort(key=lambda p: (p[0], p[1]))
+
+        print(points)
+
         # self._prune()
 
 
