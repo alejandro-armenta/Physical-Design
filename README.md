@@ -395,12 +395,23 @@ if a block or subplan already fits a 3x3 you dont want a bigger box you
 
 remove those bigger boxes from existing inside block class
 
+# cluster growth
 
+you put all blocks 
 
+best accomodate the objective function of the of the floorplan.
 
+linear ordering algorithms are offten invoked to produce initial placement solutions for iterative improvement simmulated annealing.
 
+linear ordering is to minimize the total wirelength of connections between blocks.
 
+new nets: N3 N4 have no pins on any block from the partially constructed ordering
 
+terminated nets: have no other incident blocks that are unplaced N1 N2
+
+continuing nets: have at least one pin on the ordered set and one pin on an unordered block. N5
+
+The ordering of a particular block m.
 
 
 
