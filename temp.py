@@ -192,7 +192,7 @@ def plot_shape_and_floorplan(shape_points, coords, best_w, best_h, tree_label="W
     ax_plan.set_title(f"Packed Floorplan — {best_w} × {best_h} (Area = {best_w * best_h})")
 
     plt.tight_layout()
-    plt.savefig("image.png")
+    plt.show()
 
 
 # ==========================================

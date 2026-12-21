@@ -2,7 +2,7 @@
 # find the minimum area floorplan F using both horizontal and vertical composition
 # and its corresponding slicing tree
 
-from block import Block, solve_slicing_tree, plot_individual_shapes
+from block import Block, solve_slicing_tree, plot_individual_shapes, compute_coordinates, plot_shape_and_floorplan
 
 # esta es la funcion
 
@@ -11,23 +11,19 @@ b = Block("b", [(2, 2), (4, 1)])
 
 plot_individual_shapes([a, b])
 
-# ahora solo necesitas combinarlas
+candidates = []
+for tree in [('H', a, b), ('V', a, b)]:
+    for w, h, trace in solve_slicing_tree(tree):
+        candidates.append((tree, w, h, trace))
 
-# solo te puedes ir hacia arriba o hacia la derecha que significa mas peor que no quieres
+print(candidates)
 
+best_tree, best_w, best_h, best_trace = min(candidates, key=lambda x: x[1] * x[2])
 
-# combinacion vertical de a y b
-f_horizontal = solve_slicing_tree(('H', a, b))
+# encontraste el mejor empaquetado de 2 bloques
 
-# combinacion horizontal de a y b
-f_vertical = solve_slicing_tree(('V', a, b))
+print(best_tree, best_trace)
 
-# solo hiciste una combinacion por que el arbol no tiene mas Hs
-print(f_horizontal)
-print(f_vertical)
+block_coords, total_w, total_h = compute_coordinates(best_tree, best_trace)
 
-# se van combinando horizontalmente o verticalmente
-# for label, tree in trees:
-#     # this computes the combined shape function of both a and b
-#     # you need a tree to create combined shape function sino no se puede
-#     solve_slicing_tree(tree)
+# slicing floorplans
