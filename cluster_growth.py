@@ -1,3 +1,14 @@
+def overlaps(rect1, rect2):
+    """
+    these are axis aligned bounding boxes 
+    computes overlaps between these
+
+    """
+    x1, y1, w1, h1 = rect1
+    x2, y2, w2, h2 = rect2
+
+    pass
+
 
 def get_bounding_box(placed):
     """
@@ -24,12 +35,9 @@ def generate_candidate_positions(placed):
 
     """
 
-    # por seguridad
     if not placed:
         a = [(0, 0)]
         return a
-
-    # ys = []
 
     a = {x + w for x, y, w, h in placed.values()}
 
@@ -39,25 +47,45 @@ def generate_candidate_positions(placed):
 
     ys = {0} | b
 
-    # print(xs)
-    # print(ys)
-
-    # print({0} | b)
-
     a = [(x, y) for x in xs for y in ys]
 
-    # solo puedes juntar una de las de arriba con una de las de abajo
-
-    # print(a)
-
-    # sorted se fija en el primer elemento y lo pone primero despues se fija en el segundo y asi
-    # estas son posiciones candidatas para el proximo bloque asi que si tienen que ir sorteadas
-    # por x la mas bajita primero
-
     b = sorted(a)
-    # print(sorted(a))
 
     return b
+
+
+def place_first_block(seed_orientation, orientations, placed, history, block):
+
+    w, h = seed_orientation if seed_orientation else orientations[0]
+
+    placed[block] = (0, 0, w, h)
+
+    bw, bh, area = get_bounding_box(placed)
+
+    history.append((block, placed.copy(), bw, bh, area))
+
+
+def place_other_blocks(placed, orientations, block):
+
+    positions = generate_candidate_positions(placed)
+
+    for w, h in orientations:
+
+        for cx, cy in positions:
+
+            candidate_rectangle = (cx, cy, w, h)
+
+            # si overlapea lo mandas con algun placed lo ignoras no lo pones
+
+            a = [overlaps(candidate_rectangle, placed_rectangle)
+                 for placed_rectangle in placed]
+
+            if any(a):
+                continue
+
+    best_choice = (0, 0, 0, 0)
+
+    placed[block] = best_choice
 
 
 def cluster_growth_2d(block_dimensions, order, seed_orientation):
@@ -65,33 +93,21 @@ def cluster_growth_2d(block_dimensions, order, seed_orientation):
     placed = {}
     history = []
 
-    # aqui ya esta ordenado nadamas los pones
+    # todos los bloques
     for i, block in enumerate(order):
 
         orientations = block_dimensions[block]
 
         if i == 0:
 
-            w, h = seed_orientation if seed_orientation else orientations[0]
+            # pones los demas
 
-            placed[block] = (0, 0, w, h)
-
-            bw, bh, area = get_bounding_box(placed)
-
-            history.append((block, placed.copy(), bw, bh, area))
+            place_first_block(seed_orientation, orientations, placed, history, block)
 
         else:
 
-            # forms a grid of candidate cx cy botoom left corners.
+            # pones los demas
 
-            # attachment points along the outer edges and inner corners of the already placed blocks
-            # hanan grid principle
-
-            positions = generate_candidate_positions(placed)
-
-            print(positions)
+            place_other_blocks(placed, orientations, block)
 
             break
-
-    # dentro de history copias el bloque ultimo anadido y ese es el primer termino de la tuple
-    # print(history)
