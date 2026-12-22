@@ -2,6 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
+import os
+os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 """
 
@@ -58,9 +60,9 @@ def linear_ordering(blocks, nets, start_block):
     gain, new_nets, terminating_nets, continuing_nets = evaluate_block(start_block, set())
 
     # every net touching a is classified as new net
-    print(
-        f"Nets for {start_block} in set {set()}\nGain: {gain} New nets: {new_nets} Terminating nets {terminating_nets} Continuing nets {continuing_nets}"
-    )
+    # print(
+    #     f"Nets for {start_block} in set {set()}\nGain: {gain} New nets: {new_nets} Terminating nets {terminating_nets} Continuing nets {continuing_nets}"
+    # )
 
     while unplaced_blocks:
 
@@ -83,7 +85,7 @@ def linear_ordering(blocks, nets, start_block):
 
             gain, len_continuing_nets, block_name, *_ = candidate
 
-            print(gain, len_continuing_nets, -ord(block_name))
+            # print(gain, len_continuing_nets, -ord(block_name))
 
             return (gain, len_continuing_nets, -ord(block_name))
 
@@ -95,7 +97,7 @@ def linear_ordering(blocks, nets, start_block):
 
         unplaced_blocks.remove(chosen_block)
 
-    print(placed)
+    # print(placed)
 
     return placed
 
