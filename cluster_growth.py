@@ -18,11 +18,46 @@ def get_bounding_box(placed):
 
 
 def generate_candidate_positions(placed):
+    """
 
-    xs = []
-    ys = []
+    makes cross product of all xs and ys
 
-    return [(x, y) for x in xs for y in ys]
+    """
+
+    # por seguridad
+    if not placed:
+        a = [(0, 0)]
+        return a
+
+    # ys = []
+
+    a = {x + w for x, y, w, h in placed.values()}
+
+    b = {y + h for x, y, w, h in placed.values()}
+
+    xs = {0} | a
+
+    ys = {0} | b
+
+    # print(xs)
+    # print(ys)
+
+    # print({0} | b)
+
+    a = [(x, y) for x in xs for y in ys]
+
+    # solo puedes juntar una de las de arriba con una de las de abajo
+
+    # print(a)
+
+    # sorted se fija en el primer elemento y lo pone primero despues se fija en el segundo y asi
+    # estas son posiciones candidatas para el proximo bloque asi que si tienen que ir sorteadas
+    # por x la mas bajita primero
+
+    b = sorted(a)
+    # print(sorted(a))
+
+    return b
 
 
 def cluster_growth_2d(block_dimensions, order, seed_orientation):
@@ -54,7 +89,9 @@ def cluster_growth_2d(block_dimensions, order, seed_orientation):
 
             positions = generate_candidate_positions(placed)
 
-            pass
+            print(positions)
+
+            break
 
     # dentro de history copias el bloque ultimo anadido y ese es el primer termino de la tuple
-    print(history)
+    # print(history)
