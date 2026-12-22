@@ -4,7 +4,25 @@ def get_bounding_box(placed):
     copute bounding box of all placed blocks.
     """
 
-    pass
+    # x y w h
+
+    # es una busqueda exaustiva en todos los bloques puestos
+
+    max_w = max([x + w for x, y, w, h in placed.values()])
+
+    max_h = max([y + h for x, y, w, h in placed.values()])
+
+    area = max_w * max_h
+
+    return max_w, max_h, area
+
+
+def generate_candidate_positions(placed):
+
+    xs = []
+    ys = []
+
+    return [(x, y) for x in xs for y in ys]
 
 
 def cluster_growth_2d(block_dimensions, order, seed_orientation):
@@ -21,18 +39,22 @@ def cluster_growth_2d(block_dimensions, order, seed_orientation):
 
             w, h = seed_orientation if seed_orientation else orientations[0]
 
-            print(w, h)
-
             placed[block] = (0, 0, w, h)
 
-            print(placed)
-
-            # total bounding box of all placed blocks at the moment
             bw, bh, area = get_bounding_box(placed)
 
-            # placed te dice donde esta puesto cada uno
-            # y ese te dice toda el area de placed
             history.append((block, placed.copy(), bw, bh, area))
 
         else:
+
+            # forms a grid of candidate cx cy botoom left corners.
+
+            # attachment points along the outer edges and inner corners of the already placed blocks
+            # hanan grid principle
+
+            positions = generate_candidate_positions(placed)
+
             pass
+
+    # dentro de history copias el bloque ultimo anadido y ese es el primer termino de la tuple
+    print(history)
