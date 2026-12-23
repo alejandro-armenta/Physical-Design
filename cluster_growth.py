@@ -216,4 +216,4 @@ def plot_growth_steps(history):
             f"Step {idx + 1}: +{latest_block}\nBox: {bw}×{bh} (Area={area})", fontsize=10.5)
 
     plt.tight_layout()
-    plt.show()
+    plt.savefig("cluster_growth.png")
