@@ -413,6 +413,10 @@ continuing nets: have at least one pin on the ordered set and one pin on an unor
 
 The ordering of a particular block m.
 
+necesitas poner el temporal en el diccionario para ver que tan grande ya sabes que es valido
+
+ahora tienes que ver que tan grande queda y escoges el mas pequeno
+
 
 
 

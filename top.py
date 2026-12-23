@@ -1,5 +1,5 @@
 
-from cluster_growth import cluster_growth_2d
+from cluster_growth import cluster_growth_2d, plot_growth_steps
 from linear_ordering import linear_ordering, draw_linear_netlist_clean
 
 blocks = ['a', 'b', 'c', 'd', 'e']
@@ -28,4 +28,8 @@ block_dimensions = {
 }
 
 # this is the orientation of the first block
-cluster_growth_2d(block_dimensions, order, seed_orientation=(2, 3))
+history = cluster_growth_2d(block_dimensions, order, seed_orientation=(2, 3))
+
+print(history)
+
+plot_growth_steps(history)
