@@ -46,17 +46,11 @@ def pack_sequence_pairs(s_plus, s_minus, dimensions):
 
     x_pos, total_w = compute_lcs_positions(s_plus, s_minus, widths)
 
-    print(x_pos, total_w)
+    # print(x_pos, total_w)
 
     y_pos, total_h = compute_lcs_positions(list(reversed(s_plus)), s_minus, heights)
 
-    print(y_pos, total_h)
-
-    # aqui hace falta algo
-
-    # tienes que juntarlos en bloques de x1, y1, x2, y2
-
-    # utiliza las dimensiones
+    # print(y_pos, total_h)
 
     packed_blocks = {}
 

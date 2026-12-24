@@ -1,16 +1,116 @@
-import matplotlib.patches as patches
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+import os
+os.environ["QT_QPA_PLATFORM"] = "xcb"
+
+"""
+
+find a linear ordering using the linear ordering algorithm
+
+"""
 
 
-def draw_linear_netlist_with_cuts(
+def linear_ordering(blocks, nets, start_block):
+    """
+    finds a linear ordering of blocks to minimize net crossings and wirelength.
+    """
+
+    placed = [start_block]
+
+    unplaced_blocks = [b for b in blocks if b != start_block]
+
+    def evaluate_block(block, placed_set):
+
+        new_nets = []
+        terminating_nets = []
+        continuing_nets = []
+
+        for net, blocks_connected_to_net in nets.items():
+
+            # si el bloque no esta conectado skip it
+
+            # solo quieres las nets que conectan al bloque de alguna manera
+
+            if block not in blocks_connected_to_net:
+                continue
+
+            # aqui ya sabemos que el bloque esta en el set del net
+            # block no es un set lo tienes que convertir en un set
+
+            other_blocks = blocks_connected_to_net - {block}
+
+            if other_blocks.isdisjoint(placed_set):
+
+                new_nets.append(net)
+
+            elif other_blocks.issubset(placed_set):
+
+                terminating_nets.append(net)
+
+            else:
+
+                continuing_nets.append(net)
+
+        gain = len(terminating_nets) - len(new_nets)
+
+        return gain, new_nets, terminating_nets, continuing_nets
+
+    gain, new_nets, terminating_nets, continuing_nets = evaluate_block(start_block, set())
+
+    # every net touching a is classified as new net
+    # print(
+    #     f"Nets for {start_block} in set {set()}\nGain: {gain} New nets: {new_nets} Terminating nets {terminating_nets} Continuing nets {continuing_nets}"
+    # )
+
+    while unplaced_blocks:
+
+        placed_set = set(placed)
+
+        candidates = []
+
+        for block in unplaced_blocks:
+
+            gain, new_nets, terminating_nets, continuing_nets = evaluate_block(block, placed_set)
+
+            candidates.append((gain, len(continuing_nets), block,
+                              new_nets, terminating_nets, continuing_nets))
+
+        # escoge los que tienen el max gain o en caso de empate el max len de continuing nets y despues escoge el que sea mas cerca a a.
+
+        # print(ord(x[2]))
+
+        def sort_function(candidate):
+
+            gain, len_continuing_nets, block_name, *_ = candidate
+
+            # print(gain, len_continuing_nets, -ord(block_name))
+
+            return (gain, len_continuing_nets, -ord(block_name))
+
+        best = max(candidates, key=sort_function)
+
+        chosen_block = best[2]
+
+        placed.append(chosen_block)
+
+        unplaced_blocks.remove(chosen_block)
+
+    # print(placed)
+
+    return placed
+
+
+def draw_linear_netlist_clean(
     order: list[str],
     nets: dict[str, set[str]],
-    title: str = "Ordered Netlist Routing Diagram (with Cut-Density Annotations)",
+    image_file_name: str,
+    title: str = "Ordered Netlist Routing Diagram (Separated Pins & Wire Jumps)",
 ):
-    """Draws a 1D linear placement schematic with separated pins, wire jumps,
+    """Draws a 1D linear placement schematic with distinct pin offsets,
 
-    and cut-density badges above each vertical channel cut line.
+    non-overlapping tracks, and semicircular wire-jump bridges at crossings.
     """
     pos = {block: idx for idx, block in enumerate(order)}
 
@@ -21,6 +121,7 @@ def draw_linear_netlist_with_cuts(
             [n_name for n_name, b_set in nets.items() if block in b_set]
         )
         count = len(connected_nets)
+        # Spread pins evenly across [-0.22, +0.22] around block center
         offsets = np.linspace(-0.20, 0.20, count) if count > 1 else [0.0]
         for net_name, offset in zip(connected_nets, offsets):
             pin_x_map[(net_name, block)] = pos[block] + float(offset)
@@ -42,7 +143,7 @@ def draw_linear_netlist_with_cuts(
     # Sort by start coordinate, then shorter span first (Left-Edge Algorithm)
     net_spans.sort(key=lambda n: (n["start"], n["span"], n["name"]))
 
-    # 3. Assign non-overlapping horizontal tracks
+    # 3. Assign non-overlapping horizontal tracks (with a small clearance margin)
     tracks: list[list[dict]] = []
     clearance = 0.08
     for net in net_spans:
@@ -62,13 +163,12 @@ def draw_linear_netlist_with_cuts(
             tracks.append([net])
 
     # 4. Set up Matplotlib canvas
-    fig, ax = plt.subplots(figsize=(11, 6.5))
+    fig, ax = plt.subplots(figsize=(11, 6.2))
     colors = plt.cm.tab10.colors
     block_w, block_h = 0.62, 0.55
     block_y = 0.0
     track_spacing = 0.90
     base_y = 0.55
-    max_tracks = len(tracks)
 
     # Draw blocks along the bottom row
     for idx, block in enumerate(order):
@@ -95,55 +195,25 @@ def draw_linear_netlist_with_cuts(
             zorder=5,
         )
 
-    # 5. Draw vertical dashed cut lines and cut-density annotations
-    cut_positions = [i + 0.5 for i in range(len(order) - 1)]
-    cut_counts = [
-        sum(1 for net in net_spans if net["start"] < cut_x < net["end"])
-        for cut_x in cut_positions
-    ]
-    max_cut = max(cut_counts) if cut_counts else 0
-    top_y = max_tracks * track_spacing + base_y + 0.55
-
-    for cut_x, count in zip(cut_positions, cut_counts):
-        is_bottleneck = count == max_cut and max_cut > 0
-        line_color = "#EF4444" if is_bottleneck else "#CBD5E1"
-        badge_bg = "#FEE2E2" if is_bottleneck else "#F1F5F9"
-        badge_edge = "#EF4444" if is_bottleneck else "#94A3B8"
-        text_color = "#B91C1C" if is_bottleneck else "#334155"
-
-        ax.plot(
-            [cut_x, cut_x],
-            [block_y - 0.15, top_y - 0.12],
-            color=line_color,
+    # Draw dashed channel cut lines between blocks
+    for cut_x in [i + 0.5 for i in range(len(order) - 1)]:
+        ax.axvline(
+            cut_x,
+            color="#CBD5E1",
             linestyle="--",
-            linewidth=1.4 if is_bottleneck else 1.0,
+            linewidth=1,
+            ymin=0.08,
+            ymax=0.92,
             zorder=1,
         )
 
-        ax.text(
-            cut_x,
-            top_y,
-            f"Cut: {count}",
-            color=text_color,
-            fontsize=9.5,
-            fontweight="bold",
-            ha="center",
-            va="center",
-            bbox=dict(
-                boxstyle="round,pad=0.28",
-                facecolor=badge_bg,
-                edgecolor=badge_edge,
-                linewidth=1.2,
-            ),
-            zorder=8,
-        )
-
-    # 6. Draw nets with wire-jump bridges
+    # 5. Draw nets with wire-jump bridges wherever a vertical drop crosses a trunk
     jump_radius = 0.075
     for idx, net in enumerate(net_spans):
         color = colors[idx % len(colors)]
         y_track = net["track"] * track_spacing + base_y
 
+        # Horizontal trunk
         ax.plot(
             [net["start"], net["end"]],
             [y_track, y_track],
@@ -154,6 +224,7 @@ def draw_linear_netlist_with_cuts(
             zorder=3,
         )
 
+        # Net label centered above trunk
         mid_x = (net["start"] + net["end"]) / 2
         ax.text(
             mid_x,
@@ -167,8 +238,10 @@ def draw_linear_netlist_with_cuts(
             zorder=7,
         )
 
+        # Vertical pin drops with semicircular bridges over lower horizontal trunks
         for px in net["pins"]:
             y_bottom = block_y + block_h / 2
+            # Find any lower horizontal trunks that this vertical drop crosses
             crossed_ys = sorted([
                 other["track"] * track_spacing + base_y
                 for other in net_spans
@@ -179,6 +252,7 @@ def draw_linear_netlist_with_cuts(
 
             current_y = y_bottom
             for cy in crossed_ys:
+                # Straight vertical segment up to bottom of jump arc
                 ax.plot(
                     [px, px],
                     [current_y, cy - jump_radius],
@@ -186,6 +260,7 @@ def draw_linear_netlist_with_cuts(
                     linewidth=2.0,
                     zorder=2,
                 )
+                # Semicircular wire-jump bridge to the right
                 arc = patches.Arc(
                     (px, cy),
                     width=jump_radius * 2,
@@ -200,6 +275,7 @@ def draw_linear_netlist_with_cuts(
                 ax.add_patch(arc)
                 current_y = cy + jump_radius
 
+            # Final vertical segment into the net's own track
             ax.plot(
                 [px, px],
                 [current_y, y_track],
@@ -207,33 +283,29 @@ def draw_linear_netlist_with_cuts(
                 linewidth=2.0,
                 zorder=2,
             )
-            ax.scatter([px], [y_track], color=color, s=45, zorder=5)
-            ax.scatter(
-                [px],
-                [y_bottom],
-                color="#38BDF8",
-                edgecolor="#0F172A",
-                s=40,
-                zorder=6,
-            )
 
-    # 7. Formatting, legend, and metrics
+            # Track solder dot & block pin terminal dot
+            ax.scatter([px], [y_track], color=color, s=45, zorder=5)
+            ax.scatter([px], [y_bottom], color="#38BDF8", edgecolor="#0F172A", s=40, zorder=6)
+
+    # 6. Formatting, legend, and metrics
     total_span = sum(n["span"] for n in net_spans)
+    max_density = len(tracks)
     ax.set_title(
         f"{title}\nOrder: <{', '.join(order)}>  |  Total Net Span: {total_span}  |"
-        f"  Max Cut Density: {max_cut}  |  Tracks Used: {max_tracks}",
+        f"  Channel Density: {max_density} tracks",
         fontsize=12,
         fontweight="bold",
         pad=14,
     )
 
     ax.set_xlim(-0.6, len(order) - 0.4)
-    ax.set_ylim(-0.6, top_y + 0.45)
+    ax.set_ylim(-0.6, max_density * track_spacing + base_y + 0.7)
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels([f"Pos {i}" for i in range(len(order))], fontsize=10)
-    ax.set_yticks([t * track_spacing + base_y for t in range(1, max_tracks + 1)])
+    ax.set_yticks([t * track_spacing + base_y for t in range(1, max_density + 1)])
     ax.set_yticklabels(
-        [f"Track {t}" for t in range(1, max_tracks + 1)], fontsize=10
+        [f"Track {t}" for t in range(1, max_density + 1)], fontsize=10
     )
 
     ax.legend(
@@ -248,16 +320,4 @@ def draw_linear_netlist_with_cuts(
     ax.spines["bottom"].set_color("#94A3B8")
 
     plt.tight_layout()
-    plt.show()
-
-
-# --- Run with the 5-net example from your images ---
-nets_example = {
-    "N1": {"a", "b"},
-    "N2": {"a", "d"},
-    "N3": {"a", "c", "e"},
-    "N4": {"b", "d"},
-    "N5": {"c", "d", "e"},
-}
-
-draw_linear_netlist_with_cuts(["a", "b", "d", "c", "e"], nets_example)
+    plt.savefig(image_file_name)

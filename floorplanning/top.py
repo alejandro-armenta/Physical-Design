@@ -1,4 +1,5 @@
 
+from simulated_annealing import simulated_annealing_sp
 from cluster_growth import cluster_growth_2d, plot_growth_steps
 from linear_ordering import linear_ordering, draw_linear_netlist_clean
 
@@ -15,10 +16,6 @@ nets = {
     "N6": {'d', 'e'}
 }
 
-order = linear_ordering(blocks, nets, start_block='a')
-
-draw_linear_netlist_clean(order, nets, "optimized.png")
-
 block_dimensions = {
     'a': [(2, 3), (3, 2)],
     'b': [(2, 1), (1, 2)],
@@ -27,9 +24,11 @@ block_dimensions = {
     'e': [(6, 1), (1, 6)]
 }
 
-# this is the orientation of the first block
+order = linear_ordering(blocks, nets, start_block='a')
+
 history = cluster_growth_2d(block_dimensions, order, seed_orientation=(2, 3))
 
-print(history)
-
 plot_growth_steps(history)
+
+simulated_annealing_sp(history, block_dimensions, nets, initial_temp=80.0,
+                       final_temp=0.05, cooling_rate=0.94, moves_per_temperature=30, alpha=0.7, beta=0.3)

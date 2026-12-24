@@ -2,7 +2,7 @@ from floorplanning.floorplan import build_constraint_graphs
 
 from floorplanning.draw import plot_floorplan_and_graphs
 
-from floorplanning.sequence import graphs_to_sequence_pair
+from floorplanning.floorplan2sequence import graphs_to_sequence_pair
 
 floorplan = {
     'a': (0, 2, 2, 3),
