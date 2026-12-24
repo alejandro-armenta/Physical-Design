@@ -231,7 +231,7 @@ class floorplan2sequence():
         ax.axis("off")
         ax.set_title(title, fontsize=12, fontweight="bold", pad=10)
 
-    def __plot_floorplan_and_graphs(self, blocks, hcg, vcg):
+    def __plot_floorplan_and_graphs(self, blocks, hcg, vcg, image_name):
         fig, axes = plt.subplots(1, 3, figsize=(14, 4.5))
 
         # --- Panel 1: Floorplan ---
@@ -278,7 +278,7 @@ class floorplan2sequence():
         self.__draw_dag(axes[2], vcg, "Vertical Constraint Graph (VCG)", horizontal=False)
 
         plt.tight_layout()
-        plt.savefig('image.png')
+        plt.savefig(image_name)
 
     def __build_floorplan(self, placed):
 
@@ -286,13 +286,13 @@ class floorplan2sequence():
 
         return a
 
-    def get_sequence(self, placed):
+    def get_sequence(self, placed, image_name):
 
         floorplan = self.__build_floorplan(placed)
 
         reduced_hcg, reduced_vcg = self.__build_constraint_graphs(floorplan)
 
-        self.__plot_floorplan_and_graphs(floorplan, reduced_hcg, reduced_vcg)
+        self.__plot_floorplan_and_graphs(floorplan, reduced_hcg, reduced_vcg, image_name)
 
         graph_plus, graph_minus = self.__graphs_to_sequence_pair(reduced_hcg, reduced_vcg)
 

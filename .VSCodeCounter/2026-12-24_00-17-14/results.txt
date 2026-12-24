@@ -1,0 +1,77 @@
+Date : 2026-12-24 00:17:14
+Directory : /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES
+Total : 39 files,  3461 codes, 480 comments, 1601 blanks, all 5542 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| Python             |         35 |      3,169 |        473 |      1,291 |      4,933 |
+| Markdown           |          2 |        258 |          6 |        306 |        570 |
+| JSON with Comments |          1 |         27 |          0 |          1 |         28 |
+| Shell Script       |          1 |          7 |          1 |          3 |         11 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++---------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                    | files      | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                       |         39 |      3,461 |        480 |      1,601 |      5,542 |
+| . (Files)                                                                                               |          3 |        225 |          7 |        237 |        469 |
+| floorplan                                                                                               |         13 |        925 |        170 |        362 |      1,457 |
+| floorplan/floor sizing                                                                                  |          4 |        454 |        107 |        165 |        726 |
+| floorplan/floorplan2sequence                                                                            |          5 |        305 |         36 |        130 |        471 |
+| floorplan/sequence2floorplan                                                                            |          4 |        166 |         27 |         67 |        260 |
+| floorplanning                                                                                           |          6 |        612 |         94 |        282 |        988 |
+| partition                                                                                               |         13 |      1,055 |        112 |        508 |      1,675 |
+| partition/fm                                                                                            |          9 |        767 |         73 |        399 |      1,239 |
+| partition/kl                                                                                            |          3 |        183 |         24 |         91 |        298 |
+| partition/tree_like_structure                                                                           |          1 |        105 |         15 |         18 |        138 |
+| temp                                                                                                    |          4 |        644 |         97 |        212 |        953 |
++---------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++---------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                                | language           | code       | comment    | blank      | total      |
++---------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/FIDUCCIA_MATEYSES.code-workspace                    | JSON with Comments |         27 |          0 |          1 |         28 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/README.md                                           | Markdown           |        191 |          6 |        233 |        430 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/build.sh                                            | Shell Script       |          7 |          1 |          3 |         11 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floor sizing/block.py                     | Python             |        207 |         68 |         98 |        373 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floor sizing/draw.py                      | Python             |         75 |          5 |         20 |        100 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floor sizing/temp.py                      | Python             |        160 |         29 |         34 |        223 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floor sizing/top.py                       | Python             |         12 |          5 |         13 |         30 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floorplan2sequence/draw.py                | Python             |        118 |         16 |         22 |        156 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floorplan2sequence/floorplan.py           | Python             |         46 |          0 |         32 |         78 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floorplan2sequence/floorplan2graph.py     | Python             |         91 |          8 |         36 |        135 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floorplan2sequence/sequence.py            | Python             |         36 |         12 |         32 |         80 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/floorplan2sequence/top.py                 | Python             |         14 |          0 |          8 |         22 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/sequence2floorplan/draw.py                | Python             |         41 |          0 |          8 |         49 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/sequence2floorplan/sequence2floorplan.py  | Python             |         83 |         14 |         23 |        120 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/sequence2floorplan/sequence2floorplan_.py | Python             |         28 |         11 |         29 |         68 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplan/sequence2floorplan/top.py                 | Python             |         14 |          2 |          7 |         23 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/cluster_growth.py                     | Python             |        118 |         20 |         82 |        220 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/floorplan2sequence.py                 | Python             |        204 |         17 |         79 |        300 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/linear_ordering.py                    | Python             |        219 |         42 |         63 |        324 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/sequence2floorplan.py                 | Python             |         30 |          9 |         27 |         66 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/simulated_annealing.py                | Python             |         17 |          5 |         21 |         43 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/floorplanning/top.py                                | Python             |         24 |          1 |         10 |         35 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/calculate_gains.py                     | Python             |        191 |         20 |         73 |        284 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm.py                                  | Python             |        115 |          5 |         66 |        186 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm_temp.py                             | Python             |        177 |         31 |         41 |        249 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/fm_top.py                              | Python             |         13 |          0 |          2 |         15 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/my_fm.py                               | Python             |         17 |          1 |         17 |         35 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/ratio_factor.py                        | Python             |         14 |          0 |         11 |         25 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/temp.md                                | Markdown           |         67 |          0 |         73 |        140 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/top.py                                 | Python             |         96 |         13 |         51 |        160 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/fm/tree.py                                | Python             |         77 |          3 |         65 |        145 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/functions_kl.py                        | Python             |         86 |          5 |         66 |        157 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/kl.py                                  | Python             |         14 |          0 |          5 |         19 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/kl/test_kl.py                             | Python             |         83 |         19 |         20 |        122 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/partition/tree_like_structure/node.py               | Python             |        105 |         15 |         18 |        138 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/temp/cluster_growth.py                              | Python             |        118 |         20 |         82 |        220 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/temp/linear_ordering.py                             | Python             |        219 |         42 |         63 |        324 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/temp/sequence_pair_sa.py                            | Python             |        266 |         33 |         57 |        356 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/temp/top.py                                         | Python             |         41 |          2 |         10 |         53 |
+| Total                                                                                                   |                    |      3,461 |        480 |      1,601 |      5,542 |
++---------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
