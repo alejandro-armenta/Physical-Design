@@ -7,6 +7,6 @@ conda activate base
 rm -rf build
 mkdir -p build
 cd build
-python ../temp/top.py
+python ../top.py
 
 
