@@ -1,5 +1,5 @@
 
-from simulated_annealing import simulated_annealing_sp
+from simulated_annealing import simulated_annealing_sp, plot_sp_sa_results
 from cluster_growth import cluster_growth_2d, plot_growth_steps
 from linear_ordering import linear_ordering, draw_linear_netlist_clean
 
@@ -28,7 +28,8 @@ order = linear_ordering(blocks, nets, start_block='a')
 
 history = cluster_growth_2d(block_dimensions, order, seed_orientation=(2, 3))
 
-plot_growth_steps(history)
+best_state, cost_trace, best_trace = simulated_annealing_sp(history, block_dimensions, nets, initial_temp=80.0,
+                                                            final_temp=0.05, cooling_rate=0.94, moves_per_temperature=30, alpha=0.7, beta=0.3)
 
-simulated_annealing_sp(history, block_dimensions, nets, initial_temp=80.0,
-                       final_temp=0.05, cooling_rate=0.94, moves_per_temperature=30, alpha=0.7, beta=0.3)
+
+plot_sp_sa_results(history, best_state, nets, cost_trace, best_trace)

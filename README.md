@@ -418,6 +418,43 @@ necesitas poner el temporal en el diccionario para ver que tan grande ya sabes q
 ahora tienes que ver que tan grande queda y escoges el mas pequeno
 
 
+<!-- pin placement -->
+
+Given the large geometric sizes of blocks the terminal locations of nets connecting these blocks are very important.
+
+performance and power consumption.
+
+io pins and their locations are usually on the periphery of the block.
+
+to reduce interconnect length.
+
+estos cables estan mas arriba y van verticalmente y se conectan con vias a metal 1 que van horizontalmente y esas se conectan con contacts hacia el polisilicon
+
+net crossings are minimized with concentric circles
+
+
+# concentric circles
+
+inner pins will be assigned later
+
+outer pins will be assigned first
+
+the algorithm uses two concentric circles an inner circle for the block under consideration and an outer circle for the pins in the other blocks 
+
+the goal is to assign legal pin locations to both circles such that there is no net overlap.
+
+
+it is used after floorplanning 
+
+
+
+
+
+
+
+
+
+
 
 
 

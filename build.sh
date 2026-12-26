@@ -7,4 +7,6 @@ conda activate base
 rm -rf build
 mkdir -p build
 cd build
-python ../floorplanning/top.py
+python ../temp/top.py
+
+
