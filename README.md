@@ -446,6 +446,9 @@ the goal is to assign legal pin locations to both circles such that there is no 
 
 it is used after floorplanning 
 
+solves a 1 to 1 pin matching problem around each block independently.
+euclidean wirelength
+
 
 
 
