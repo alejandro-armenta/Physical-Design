@@ -79,8 +79,6 @@ def _get_external_targets_for_block(block, placed, nets):
         else:
             raise ValueError("Invalid net length == 0.")
 
-    # print(targets)
-
     return targets
 
 
@@ -164,8 +162,6 @@ def _generate_boundary_pin_slots(rect, num_pins):
 
             slots.append((cx, cy))
 
-    print(slots)
-
     return slots
 
 
@@ -190,14 +186,45 @@ def assign_pins_concentric_circles(placed, nets):
         xc = x + w / 2.0
         yc = y + h / 2.0
 
-        targets = _get_external_targets_for_block(block, placed, nets)
+        # estos son los puntos externos
+        white_pins = _get_external_targets_for_block(block, placed, nets)
 
-        n = len(targets)
+        n = len(white_pins)
 
         if n == 0:
-            # no tiene conecciones a ningun bloque dejalo vacio
             assignments[block] = {}
             continue
 
-        # es uno a uno los cables
-        slots = _generate_boundary_pin_slots(rect, n)
+        red_pins = _generate_boundary_pin_slots(rect, n)
+
+        center = np.array((xc, yc))
+
+        red_dists = []
+
+        for x, y in red_pins:
+
+            point = np.array((x, y))
+
+            a = (point - center)
+
+            b = np.linalg.norm(a)
+
+            red_dists.append(b)
+
+        print(red_dists)
+
+        # print(white_pins)
+
+        white_dists = []
+
+        for _, (x, y) in white_pins:
+
+            point = np.array((x, y))
+
+            a = (point - center)
+
+            b = np.linalg.norm(a)
+
+            white_dists.append(b)
+
+        print(white_dists)
