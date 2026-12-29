@@ -235,9 +235,9 @@ def assign_pins_concentric_circles(placed, nets):
 
         red_dists = _compute_distances_from_center(red_pins, center)
 
-        a = [(x, y) for _, (x, y) in white_pins]
+        white_pins_without_net = [(x, y) for _, (x, y) in white_pins]
 
-        white_dists = _compute_distances_from_center(a, center)
+        white_dists = _compute_distances_from_center(white_pins_without_net, center)
 
         # estos son escalares
 
@@ -245,12 +245,55 @@ def assign_pins_concentric_circles(placed, nets):
 
         r_outer = 0.5 * (max(red_dists) + min(white_dists))
 
-        # desde aqui ya no es centrado es centrado global
+        # ////////////////////////////////////////////////
+        # desde aqui es centrado global
 
-        inner_sorted, _ = sort_points_clockwise(red_pins, center)
+        # angulary sorted lists
+        red_angulary_sorted_list, _ = sort_points_clockwise(red_pins, center)
 
-        _, indices = sort_points_clockwise(a, center)
+        _, indices = sort_points_clockwise(white_pins_without_net, center)
 
-        outer_sorted = [white_pins[i] for i in indices]
+        # angulary sorted lists
+        white_angulary_sorted_list = [white_pins[i] for i in indices]
+
+        # find the optimal cyclic rotation
+
+        # esta como minimizando algo
+
+        best_dist = float("inf")
+        best_shift = 0
+
+        for shift in range(n):
+
+            total_dist = 0.0
+
+            # va rotando las conecciones y calcula el de menor distancia euclideana entre todos
+
+            for i in range(n):
+
+                _, white_point = white_angulary_sorted_list[i]
+
+                red_point = red_angulary_sorted_list[(shift + i) % n]
+
+                white = np.asarray(white_point)
+
+                red = np.asarray(red_point)
+
+                vector = white - red
+
+                mag = np.linalg.norm(vector)
+
+                total_dist += mag
+
+            if total_dist < best_dist:
+
+                best_dist = total_dist
+                best_shift = shift
+
+                print("best dist", best_dist, best_shift)
+
+        # se va rotando en todos por todos
+
+        print("best dist", best_dist, best_shift)
 
         break
