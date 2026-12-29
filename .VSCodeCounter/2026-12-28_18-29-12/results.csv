@@ -1,0 +1,23 @@
+"filename", "language", "Markdown", "JSON with Comments", "Shell Script", "Python", "JSON", "comment", "blank", "total"
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/details.md", "Markdown", 33, 0, 0, 0, 0, 0, 6, 39
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/diff-details.md", "Markdown", 9, 0, 0, 0, 0, 0, 6, 15
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/diff.md", "Markdown", 12, 0, 0, 0, 0, 0, 7, 19
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/results.json", "JSON", 0, 0, 0, 0, 1, 0, 0, 1
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/results.md", "Markdown", 23, 0, 0, 0, 0, 0, 7, 30
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/details.md", "Markdown", 48, 0, 0, 0, 0, 0, 6, 54
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/diff-details.md", "Markdown", 40, 0, 0, 0, 0, 0, 6, 46
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/diff.md", "Markdown", 22, 0, 0, 0, 0, 0, 7, 29
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/results.json", "JSON", 0, 0, 0, 0, 1, 0, 0, 1
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/results.md", "Markdown", 28, 0, 0, 0, 0, 0, 7, 35
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/FIDUCCIA_MATEYSES.code-workspace", "JSON with Comments", 0, 30, 0, 0, 0, 0, 1, 31
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/README.md", "Markdown", 205, 0, 0, 0, 0, 7, 258, 470
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/build.sh", "Shell Script", 0, 0, 7, 0, 0, 1, 5, 13
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/chip_planning.py", "Python", 0, 0, 0, 19, 0, 0, 7, 26
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/cluster_growth.py", "Python", 0, 0, 0, 118, 0, 20, 82, 220
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/floorplan2sequence.py", "Python", 0, 0, 0, 204, 0, 17, 79, 300
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/linear_ordering.py", "Python", 0, 0, 0, 219, 0, 42, 63, 324
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/sequence2floorplan.py", "Python", 0, 0, 0, 30, 0, 9, 27, 66
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/simulated_annealing.py", "Python", 0, 0, 0, 292, 0, 40, 148, 480
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/pin_assignment/pins.py", "Python", 0, 0, 0, 101, 0, 55, 101, 257
+"/home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/top.py", "Python", 0, 0, 0, 18, 0, 0, 6, 24
+"Total", "-", 420, 30, 7, 1001, 2, 191, 829, 2480

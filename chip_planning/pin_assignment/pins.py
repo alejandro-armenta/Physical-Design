@@ -93,7 +93,7 @@ def _generate_boundary_pin_slots(rect, num_pins):
 
     without landing directly on sharp corner
 
-    0 to perimeter from x y in bottom left corner 
+    0 to perimeter from x y in bottom left corner
 
     moving counter clockwise around the block.
 
@@ -101,7 +101,7 @@ def _generate_boundary_pin_slots(rect, num_pins):
 
     keeping pins strictly on flat edges where physical routing tracks can attach cleanly
 
-    no los puedes poner en los corners 
+    no los puedes poner en los corners
 
     en los edges si
 
@@ -165,6 +165,36 @@ def _generate_boundary_pin_slots(rect, num_pins):
     return slots
 
 
+def _compute_distances_from_center(points, center):
+
+    points_array = np.asarray(points)
+
+    center_array = np.asarray(center)
+
+    differences = points_array - center_array
+
+    distances = np.linalg.norm(differences, axis=1)
+
+    a = distances.tolist()
+
+    return a
+
+
+def sort_points_clockwise(points, center):
+
+    pts_array = np.asarray(points)
+
+    other = pts_array - center
+
+    angles = np.arctan2(other[:, 1], other[:, 0])
+
+    indices = np.argsort(-angles)
+
+    sorted = pts_array[indices]
+
+    return sorted, indices
+
+
 def assign_pins_concentric_circles(placed, nets):
     """
     determine inner circle radii around block center
@@ -186,7 +216,8 @@ def assign_pins_concentric_circles(placed, nets):
         xc = x + w / 2.0
         yc = y + h / 2.0
 
-        # estos son los puntos externos
+        # generador de puntos
+
         white_pins = _get_external_targets_for_block(block, placed, nets)
 
         n = len(white_pins)
@@ -197,34 +228,29 @@ def assign_pins_concentric_circles(placed, nets):
 
         red_pins = _generate_boundary_pin_slots(rect, n)
 
+        # ////////////////////////////////////////////////
+        # desde aqui cambiaste tu centro a (xc, yc)
+
         center = np.array((xc, yc))
 
-        red_dists = []
+        red_dists = _compute_distances_from_center(red_pins, center)
 
-        for x, y in red_pins:
+        a = [(x, y) for _, (x, y) in white_pins]
 
-            point = np.array((x, y))
+        white_dists = _compute_distances_from_center(a, center)
 
-            a = (point - center)
+        # estos son escalares
 
-            b = np.linalg.norm(a)
+        r_inner = 0.5 * min(red_dists)
 
-            red_dists.append(b)
+        r_outer = 0.5 * (max(red_dists) + min(white_dists))
 
-        print(red_dists)
+        # desde aqui ya no es centrado es centrado global
 
-        # print(white_pins)
+        inner_sorted, _ = sort_points_clockwise(red_pins, center)
 
-        white_dists = []
+        _, indices = sort_points_clockwise(a, center)
 
-        for _, (x, y) in white_pins:
+        outer_sorted = [white_pins[i] for i in indices]
 
-            point = np.array((x, y))
-
-            a = (point - center)
-
-            b = np.linalg.norm(a)
-
-            white_dists.append(b)
-
-        print(white_dists)
+        break

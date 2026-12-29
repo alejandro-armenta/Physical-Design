@@ -1,0 +1,57 @@
+Date : 2026-12-28 18:29:12
+Directory : /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES
+Total : 21 files,  1460 codes, 191 comments, 829 blanks, all 2480 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| Python             |          8 |      1,001 |        183 |        513 |      1,697 |
+| Markdown           |          9 |        420 |          7 |        310 |        737 |
+| JSON with Comments |          1 |         30 |          0 |          1 |         31 |
+| Shell Script       |          1 |          7 |          1 |          5 |         13 |
+| JSON               |          2 |          2 |          0 |          0 |          2 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++--------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                   | files      | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                      |         21 |      1,460 |        191 |        829 |      2,480 |
+| . (Files)                                                                                              |          4 |        260 |          8 |        270 |        538 |
+| .VSCodeCounter                                                                                         |         10 |        217 |          0 |         52 |        269 |
+| .VSCodeCounter/2026-12-18_17-33-46                                                                     |          5 |         78 |          0 |         26 |        104 |
+| .VSCodeCounter/2026-12-24_00-17-14                                                                     |          5 |        139 |          0 |         26 |        165 |
+| chip_planning                                                                                          |          7 |        983 |        183 |        507 |      1,673 |
+| chip_planning (Files)                                                                                  |          1 |         19 |          0 |          7 |         26 |
+| chip_planning/floorplanning                                                                            |          5 |        863 |        128 |        399 |      1,390 |
+| chip_planning/pin_assignment                                                                           |          1 |        101 |         55 |        101 |        257 |
++--------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++--------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                               | language           | code       | comment    | blank      | total      |
++--------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/details.md      | Markdown           |         33 |          0 |          6 |         39 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/diff-details.md | Markdown           |          9 |          0 |          6 |         15 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/diff.md         | Markdown           |         12 |          0 |          7 |         19 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/results.json    | JSON               |          1 |          0 |          0 |          1 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-18_17-33-46/results.md      | Markdown           |         23 |          0 |          7 |         30 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/details.md      | Markdown           |         48 |          0 |          6 |         54 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/diff-details.md | Markdown           |         40 |          0 |          6 |         46 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/diff.md         | Markdown           |         22 |          0 |          7 |         29 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/results.json    | JSON               |          1 |          0 |          0 |          1 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/.VSCodeCounter/2026-12-24_00-17-14/results.md      | Markdown           |         28 |          0 |          7 |         35 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/FIDUCCIA_MATEYSES.code-workspace                   | JSON with Comments |         30 |          0 |          1 |         31 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/README.md                                          | Markdown           |        205 |          7 |        258 |        470 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/build.sh                                           | Shell Script       |          7 |          1 |          5 |         13 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/chip_planning.py                     | Python             |         19 |          0 |          7 |         26 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/cluster_growth.py      | Python             |        118 |         20 |         82 |        220 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/floorplan2sequence.py  | Python             |        204 |         17 |         79 |        300 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/linear_ordering.py     | Python             |        219 |         42 |         63 |        324 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/sequence2floorplan.py  | Python             |         30 |          9 |         27 |         66 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/floorplanning/simulated_annealing.py | Python             |        292 |         40 |        148 |        480 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/chip_planning/pin_assignment/pins.py               | Python             |        101 |         55 |        101 |        257 |
+| /home/alejandro-armenta/Documents/FIDUCCIA_MATEYSES/top.py                                             | Python             |         18 |          0 |          6 |         24 |
+| Total                                                                                                  |                    |      1,460 |        191 |        829 |      2,480 |
++--------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
