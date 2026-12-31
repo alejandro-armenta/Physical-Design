@@ -449,19 +449,58 @@ it is used after floorplanning
 solves a 1 to 1 pin matching problem around each block independently.
 euclidean wirelength
 
+current supplied to the chip steadily increase with each technology generation.
+
+power and ground nets.
+
+power ground planning
+
+power ground distribution network 
+
+supply io pads.
+
+bumps
+
+Voltage drop
+
+tens of milliamperes 
+
+glock gating
+
+fluctuations
+
+estimate chip power
+
+use o low v devices 
+
+use of clock gating for low power 
+
+quantity and placement of capacitors that mitigate switching noise.
+
+power and ground rings per block or abutted blocks.
+
+camino hamiltonio
+
+se tienen que hacer dos caminos uno de ggrouind y otro de vdd 
+
+los caminos hamiltonios
+
+y luego se agrandan pa que corra mas fuerte
 
 
+placement determine the locations of standard cells within each block.
 
+las celulas son mas chiquitas que los bloques.
 
+minimizing the total length of connections between elements.
 
+global placement
 
+assign general locations to movable objects.
 
+legal cell sites and enforces nonoverlapping constraints.
 
-
-
-
-
-
+circuit delay for the purpose of timing optimization.
 
 
 
