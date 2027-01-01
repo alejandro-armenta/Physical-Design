@@ -231,7 +231,7 @@ def plot_wire_density_grid(
         fontsize=12,
     )
     plt.tight_layout()
-    plt.show()
+    plt.savefig("image.png")
 
 
 if __name__ == "__main__":

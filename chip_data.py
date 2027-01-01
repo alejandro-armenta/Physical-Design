@@ -61,6 +61,87 @@ class chip_data:
         "h2": 5.0
     }
 
+    local_vcuts = {
+        "v1": (),
+        "v2": 0,
+        "v3": 0,
+        "v4": 0,
+        "v5": 0,
+        "v6": 0,
+    }
 
+    local_hcuts = {
 
-    
+        "h1": {
+
+            "yloc": 2.5,
+
+            "xloc_range": {
+                "from": -0.2,
+                "to": 2.0
+            },
+
+        },
+
+        "h2": {
+
+            "yloc": 2.5,
+
+            "xloc_range": {
+                "from": 2.0,
+                "to": 4.2
+            },
+
+        },
+
+        "h3": {
+
+            "yloc": 2.5,
+
+            "xloc_range": {
+                "from": 4.2,
+                "to": 6.2
+            },
+
+        },
+
+        "h4": {
+
+            "yloc": 5.0,
+
+            "xloc_range": {
+                "from": -0.2,
+                "to": 2.0
+            },
+
+        },
+
+        "h5": {
+
+            "yloc": 5.0,
+
+            "xloc_range": {
+                "from": 2.0,
+                "to": 4.2
+            },
+
+        },
+
+        "h6": {
+
+            "yloc": 2.5,
+
+            "xloc_range": {
+                "from": -0.2,
+                "to": 2.0
+            },
+
+        },
+    }
+
+    elbow_styles = {
+        ('b1', 'd2'): 'hv',
+        ('e1', 'f2'): 'vh',
+    }
+
+    # esos no so ambiguos por eso
