@@ -4,13 +4,10 @@ a = chip()
 
 total_length, edges = a.total_weighted_wirelength()
 
-# este paso va antes
+stats = a.compute_cut_sizes(edges)
 
-a.compute_cut_sizes(edges)
+print(stats)
 
-# print(total_length)
+# a.plot_rmst_grid(edges, total_length)
 
-# es un diccionario con las nets
-# print(edges)
-
-a.plot_rmst_grid(edges, total_length)
+a.plot_rmst_with_cutlines(edges, stats)

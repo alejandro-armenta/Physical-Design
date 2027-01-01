@@ -157,9 +157,9 @@ class chip:
 
     def compute_cut_sizes(self, all_edges):
         """
-        los cuts se cuentan en base a la linea 
+        los cuts se cuentan en base a la linea
 
-        cuantos cuts tiene una linea 
+        cuantos cuts tiene una linea
         """
 
         vertical_cuts = {name: 0 for name in self.v_cutlines}
@@ -176,31 +176,57 @@ class chip:
                 x1, y1 = self.pins[pin1]
                 x2, y2 = self.pins[pin2]
 
-                # lo estas viendo como en parejas
+                minx = min(x1, x2)
+                miny = min(y1, y2)
 
-    def plot_rmst_grid(self, all_edges, total_lp, grid_size: tuple[int, int] = (6, 7)):
-        """Draw the placement grid, blocks, pins, and L-shaped RMST segments."""
-        fig, ax = plt.subplots(figsize=(6, 7))
+                maxx = max(x1, x2)
+                maxy = max(y1, y2)
+
+                for name, position_in_x in self.v_cutlines.items():
+                    if minx < position_in_x < maxx:
+                        # hay un corte
+                        vertical_cuts[name] += 1
+
+                for name, position_in_y in self.h_cutlines.items():
+                    if miny < position_in_y < maxy:
+                        # hay un corte
+                        horizontal_cuts[name] += 1
+
+        # esto nomas te dice cuantas veces se corto esa linea
+        print(vertical_cuts)
+        print(horizontal_cuts)
+
+        # estas calculando estadisticas de los cortes
+        total_crossings = sum(vertical_cuts.values()) + sum(horizontal_cuts.values())
+
+        x_p = max(vertical_cuts.values())
+        y_p = max(horizontal_cuts.values())
+
+        return {
+            "v_cuts": vertical_cuts,
+            "h_cuts": horizontal_cuts,
+            "X(P)": x_p,
+            "Y(P)": y_p,
+            "total_crossings": total_crossings
+        }
+
+    def plot_rmst_with_cutlines(self, all_edges, cut_stats, grid_size: tuple[int, int] = (6, 7),):
+        """Draw the placement grid, blocks, pins, RMST wires, and dashed global cutlines."""
+        fig, ax = plt.subplots(figsize=(6.5, 7.5))
         cols, rows = grid_size
 
-        # 1. Draw the 6x7 background grid
+        # 1. Background grid
         ax.set_xlim(0, cols)
         ax.set_ylim(0, rows)
         ax.set_xticks(range(cols + 1))
         ax.set_yticks(range(rows + 1))
-        ax.grid(True, which="both", color="#888888", linewidth=0.9, zorder=1)
+        ax.grid(True, which="both", color="#888888", linewidth=0.8, zorder=1)
         ax.set_aspect("equal")
 
-        # 2. Draw blocks (a through f)
+        # 2. Blocks (a through f)
         for name, (x, y, w, h) in self.blocks.items():
             rect = patches.Rectangle(
-                (x, y),
-                w,
-                h,
-                facecolor="#f4b183",
-                edgecolor="black",
-                linewidth=1.1,
-                zorder=2,
+                (x, y), w, h, facecolor="#f4b183", edgecolor="black", linewidth=1.1, zorder=2
             )
             ax.add_patch(rect)
             ax.text(
@@ -214,28 +240,17 @@ class chip:
                 zorder=3,
             )
 
-            # 3. Draw L-shaped Manhattan routing segments for each RMST edge
-            # Elbow orientation ('hv' = horizontal then vertical, 'vh' = vertical then horizontal)
-        elbow_styles = {
-            ("b1", "d2"): "hv",  # Matches the slide's horizontal-then-up L-shape
-            ("e1", "f2"): "hv",  # Matches the slide's horizontal-then-up L-shape
-        }
-
+        # 3. L-shaped Manhattan RMST wires
+        elbow_styles = {("b1", "d2"): "hv", ("e1", "f2"): "hv"}
         for net_name, edges in all_edges.items():
             for u, v, _ in edges:
                 x1, y1 = self.pins[u]
                 x2, y2 = self.pins[v]
-
                 if x1 == x2 or y1 == y2:
-                    # Straight horizontal or vertical wire
                     ax.plot([x1, x2], [y1, y2], color="#c00000", linewidth=2.5, zorder=4)
                 else:
-                    # L-shaped Manhattan wire
                     mode = elbow_styles.get((u, v), elbow_styles.get((v, u), "hv"))
-                    if mode == "hv":
-                        corner = (x2, y1)
-                    else:
-                        corner = (x1, y2)
+                    corner = (x2, y1) if mode == "hv" else (x1, y2)
                     ax.plot(
                         [x1, corner[0], x2],
                         [y1, corner[1], y2],
@@ -244,39 +259,41 @@ class chip:
                         zorder=4,
                     )
 
-            # 4. Draw pins styled by net (N1: black, N2: white, N3: gray)
+        # 4. Dashed global vertical & horizontal cutlines with labels
+        for cname, xc in self.v_cutlines.items():
+            ax.plot([xc, xc], [-0.35, rows + 0.35], color="black",
+                    linestyle="--", linewidth=1.3, clip_on=False, zorder=5)
+            ax.text(xc, -0.65, f"${cname[0]}_{cname[1]}$",
+                    ha="center", va="center", fontsize=12)
+
+        for cname, yc in self.h_cutlines.items():
+            ax.plot([-0.35, cols + 0.35], [yc, yc], color="black",
+                    linestyle="--", linewidth=1.3, clip_on=False, zorder=5)
+            ax.text(-0.65, yc, f"${cname[0]}_{cname[1]}$",
+                    ha="center", va="center", fontsize=12)
+
+        # 5. Pins styled by net
         net_styles = {
             "N1": {"facecolor": "black", "edgecolor": "black"},
             "N2": {"facecolor": "white", "edgecolor": "black"},
             "N3": {"facecolor": "#a6a6a6", "edgecolor": "black"},
         }
-
         for net_name, pin_list in self.nets.items():
             style = net_styles[net_name]
             for pin in pin_list:
                 px, py = self.pins[pin]
                 ax.scatter(
-                    px,
-                    py,
-                    s=75,
-                    facecolor=style["facecolor"],
-                    edgecolor=style["edgecolor"],
-                    linewidth=1.1,
-                    zorder=5,
+                    px, py, s=75, facecolor=style["facecolor"], edgecolor=style["edgecolor"], linewidth=1.1, zorder=6
                 )
                 dx, dy = self.pin_label_offsets[pin]
-                base, sub = pin[0], pin[1]
-                ax.text(
-                    px + dx,
-                    py + dy,
-                    f"${base}_{sub}$",
-                    fontsize=12,
-                    ha="center",
-                    va="center",
-                    zorder=6,
-                )
+                ax.text(px + dx, py + dy, f"${pin[0]}_{pin[1]}$",
+                        fontsize=12, ha="center", va="center", zorder=7)
 
         ax.set_title(
-            f"RMST Routing & Total Weighted Wirelength $L(P) = {total_lp}$", pad=12, fontsize=12)
+            f"RMST Cut Sizes: Total Crossings = {cut_stats['total_crossings']}, "
+            f"$X(P) = {cut_stats['X(P)']}$, $Y(P) = {cut_stats['Y(P)']}$",
+            pad=18,
+            fontsize=12,
+        )
         plt.tight_layout()
         plt.savefig("image.png")
