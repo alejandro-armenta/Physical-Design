@@ -2,6 +2,11 @@ import matplotlib.patches as patches
 
 import matplotlib.pyplot as plt
 
+import os
+
+# Must be set BEFORE importing matplotlib to avoid the Wayland plugin error
+os.environ["QT_QPA_PLATFORM"] = "xcb"
+
 
 class chip:
 
@@ -52,6 +57,16 @@ class chip:
         "N1": 2,
         "N2": 4,
         "N3": 1
+    }
+
+    v_cutlines = {
+        "v1": 2.0,
+        "v2": 4.2
+    }
+
+    h_cutlines = {
+        "h1": 2.5,
+        "h2": 5.0
     }
 
     def manhattan_distance(self, tuple1, tuple2):
@@ -139,6 +154,29 @@ class chip:
             all_edges[net] = edges
 
         return total_length, all_edges
+
+    def compute_cut_sizes(self, all_edges):
+        """
+        los cuts se cuentan en base a la linea 
+
+        cuantos cuts tiene una linea 
+        """
+
+        vertical_cuts = {name: 0 for name in self.v_cutlines}
+        horizontal_cuts = {name: 0 for name in self.h_cutlines}
+
+        for net, edges in all_edges.items():
+
+            print(net)
+
+            for pin1, pin2, dist_manhattan in edges:
+
+                print(pin1, pin2, dist_manhattan)
+
+                x1, y1 = self.pins[pin1]
+                x2, y2 = self.pins[pin2]
+
+                # lo estas viendo como en parejas
 
     def plot_rmst_grid(self, all_edges, total_lp, grid_size: tuple[int, int] = (6, 7)):
         """Draw the placement grid, blocks, pins, and L-shaped RMST segments."""

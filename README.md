@@ -503,6 +503,12 @@ legal cell sites and enforces nonoverlapping constraints.
 circuit delay for the purpose of timing optimization.
 
 
+to improve the routability of P X(P) and Y(P) must be minimized.
+
+horizontal cutlines 
+
+vertical cutlines 
+
 
 
 
