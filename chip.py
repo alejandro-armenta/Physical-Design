@@ -24,7 +24,3 @@ class chip(
         total_length, edges = self.total_weighted_wirelength()
 
         self.get_routed_segments(edges)
-
-        # stats = self.compute_cut_sizes(edges)
-
-        # self.plot_rmst_with_cutlines(edges, stats)
