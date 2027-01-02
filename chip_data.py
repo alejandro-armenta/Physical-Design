@@ -86,8 +86,8 @@ class chip_data:
 
         self.local_v_cuts = cut_lines_vertical()
 
-        # print(self.local_h_cuts)
+        print(self.local_h_cuts)
 
-        # print()
+        print()
 
-        # print(self.local_v_cuts)
+        print(self.local_v_cuts)

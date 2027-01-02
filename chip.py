@@ -23,4 +23,6 @@ class chip(
 
         total_length, edges = self.total_weighted_wirelength()
 
-        self.get_routed_segments(edges)
+        segments = self.extend_segments_to_only_rect_segments(edges)
+
+        print(segments)
