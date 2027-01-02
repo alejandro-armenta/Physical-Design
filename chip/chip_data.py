@@ -1,6 +1,6 @@
-from cutlines_vertical import cut_lines_vertical
+from chip.cutlines_vertical import cut_lines_vertical
 
-from cutlines_horizontal import cut_lines_horizontal
+from chip.cutlines_horizontal import cut_lines_horizontal
 
 # blocks tiene muchos pines
 

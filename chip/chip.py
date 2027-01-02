@@ -1,12 +1,12 @@
-from chip_data import chip_data
+from chip.chip_data import chip_data
 
-from wirelength_calculator import wirelength_calculator
+from chip.wirelength_calculator import wirelength_calculator
 
-from cutsize_calculator import cutsize_calculator
+from chip.cutsize_calculator import cutsize_calculator
 
-from plot_chip import plot_chip
+from chip.plot_chip import plot_chip
 
-from wire_congestion import wire_congestion
+from chip.wire_congestion import wire_congestion
 
 
 class chip(
@@ -24,5 +24,7 @@ class chip(
         total_length, edges = self.total_weighted_wirelength()
 
         segments = self.extend_segments_to_only_rect_segments(edges)
+
+        self.compute_wire_density(segments, capacity=3)
 
         print(segments)

@@ -1,3 +1,3 @@
-from chip import chip
+from chip.chip import chip
 
 a = chip()
